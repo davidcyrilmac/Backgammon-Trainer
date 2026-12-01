@@ -57,10 +57,10 @@ Play backgammon by hand on the board, ask the engine for the best play, get your
 [b]Board.[/b] Light (white) and Red (red) checkers keep their colours and places on screen at all times. Each point shows two numbers: Light's number in white (left) and Red's number in red (right). The side to move is drawn brighter. Notation such as 13/8 always uses the numbering of the side on roll.
 [b]BAR[/b] (centre column): a disc with a count shows checkers that were hit. [b]OFF[/b] (right column): a disc with a count shows checkers borne off.
 [b]Doubling cube[/b]: shown in the bar column (see section 8).
-[b]Status line[/b] (under the board): who is to move, both pip counts, how many of the 36 rolls hit a blot, the cube, and a hint or message in yellow. Read it when something does not respond.
+[b]Status line[/b] (under the board): who is to move, both pip counts, how many of the 36 rolls hit a blot (Shots), the cube, and a hint or message (yellow means something was refused). Read it when something does not respond.
 
 [b][size=16sp]2. Quick start: playing a game[/size][/b]
-1. Press [b]Opening[/b] twice quickly. This sets up the starting position (one tap only shows a reminder, so a stray tap cannot wipe your board).
+1. Press [b]Menu[/b], then tap [b]Opening position[/b] twice quickly. This sets up the starting position (one tap only shows a reminder, so a stray tap cannot wipe your board). The board returns by itself.
 2. Optionally press [b]Double[/b] before rolling (section 8).
 3. Press [b]Roll dice[/b] for a random roll, or tap a number in each of the Die 1 and Die 2 rows to enter a roll yourself (for example a roll from GNU Backgammon).
 4. Make sure the [b]Move[/b] button is selected. Tap one of your checkers: it lights up yellow and every legal destination turns green. Tap a green spot to move there.
@@ -78,18 +78,18 @@ Only legal moves are accepted. The app enforces every rule: you must enter from 
 [b]Hitting.[/b] Move onto a single opposing checker (a blot) and it goes to the bar.
 [b]Cancel a selection[/b] by tapping the same checker again.
 [b]Not legal?[/b] The status line says why and lists the spots the checker can reach, for example "9 (4)" or "8 (4+1)".
-[b]Undo move[/b] takes back your last single move; press it again to go further back, including after a completed turn (before you press Switch turn).
+[b]Undo[/b] takes back your last single move; press it again to go further back, including after a completed turn (before you press Switch turn).
 
 [b][size=16sp]5. ANALYZE: the engine's best play[/size][/b]
-Set the dice, then press [b]ANALYZE[/b] BEFORE you move. The results list shows candidate plays, best first, with:
+Set the dice, then press [b]ANALYZE[/b] BEFORE you move. The [b]Moves page[/b] opens full screen and lists candidate plays, best first, with:
 - the equity or win chance (see section 9) for the side on roll
 - whether the play leaves blots and how many
 - "2-ply": the engine looked at your play and the opponent's best reply to each of the 21 possible rolls
-Tap any line to [b]preview[/b] that position on the board (a banner says PREVIEW). Then either:
+Tap any line to [b]preview[/b] that position: the page closes and the board shows the result (a banner says PREVIEW). The [b]Moves[/b] button reopens the list. Then either:
 - press [b]Switch turn[/b] to PLAY that line and hand over to the other side, or
-- press [b]Reset view[/b] to cancel the preview and go back.
+- press [b]Reset view[/b] (the Moves button changes to Reset view while you preview) to cancel the preview.
 The top line is "Best for Light" or "Best for Red". If the opponent has a checker on the bar, the list also shows how often it dances (fails to enter).
-ANALYZE is refused after you have started moving; press Undo move until the board is back at the start.
+ANALYZE is refused after you have started moving; press Undo until the board is back at the start.
 
 [b][size=16sp]6. Your play is graded[/size][/b]
 When you finish a turn by moving the checkers yourself, the app compares your play with the engine's candidates and shows:
@@ -121,22 +121,16 @@ Use this to copy a position from another program or to practise a position.
 1. Choose the colour: [b]Light[/b] or [b]Red[/b].
 2. Choose [b]Add[/b] or [b]Remove[/b].
 3. Tap a point to add or remove one checker of that colour. Tap the BAR or OFF column to add or remove checkers there.
-Each side can have at most 15 checkers in total. Fix any problem the status line reports (for example more than 15 checkers) before analysing. [b]Clear[/b] (double tap) empties the board and resets the cube; [b]Opening[/b] (double tap) restores the starting position and resets the cube. Switch back to [b]Move[/b] to play. Edits always show the real board, so they also cancel a preview.
+Each side can have at most 15 checkers in total. Fix any problem the status line reports (for example more than 15 checkers) before analysing. In the [b]Menu[/b], [b]Clear board[/b] (tap twice) empties the board and resets the cube; [b]Opening position[/b] (tap twice) restores the starting position and resets the cube. Switch back to [b]Move[/b] to play. Edits always show the real board, so they also cancel a preview.
 
 [b][size=16sp]11. End of the game[/size][/b]
-The game ends when one side has borne off all 15 checkers, or when a double is passed. The status line shows the winner and points; moves, rolling, analysing, doubling and Switch turn are then blocked. [b]Undo move[/b] reopens a game if you want to change the last play. Press [b]Opening[/b] twice to start a new game.
+The game ends when one side has borne off all 15 checkers, or when a double is passed. The status line shows the winner and points; moves, rolling, analysing, doubling and Switch turn are then blocked. [b]Undo[/b] reopens a game if you want to change the last play. Press [b]Menu[/b], then [b]Opening position[/b] twice, to start a new game.
 
 [b][size=16sp]12. Button reference[/size][/b]
-Light / Red: colour for editing. Add / Remove / Move: what a tap on the board does.
-Opening, Clear: set up the board (double tap).
-Switch turn: pass the roll to the other side (plays a previewed line).
-Reset view: leave a preview.
-Eval: neural network or heuristic.
-Double / Take / Pass: doubling cube.
-Help: this page.
-Die 1, Die 2: the roll. Roll dice: random roll.
-ANALYZE: best plays for the current position and roll.
-Undo move: take back the last move.
+[b]Row 1:[/b] Light / Red choose the colour for editing; Add / Remove / Move choose what a tap on the board does.
+[b]Row 2:[/b] Double / Take / Pass: the doubling cube. Menu: Opening position and Clear board (tap twice), Eval (neural or heuristic), Help.
+[b]Die 1, Die 2:[/b] enter the roll by hand.
+[b]Bottom row:[/b] ANALYZE: best plays for the current position and roll (opens the Moves page). Roll dice: random roll. Moves: reopen the list (it becomes Reset view while a line is previewed). Undo: take back the last move. Switch turn: pass the roll to the other side (plays a previewed line).
 
 [b][size=16sp]13. Troubleshooting[/size][/b]
 [b]Nothing happens when I tap a checker.[/b] Check the status line: you may be in Add or Remove mode, the dice may not be chosen, it may be the other side's turn (press Switch turn), a double may be pending, or the game may be over.
@@ -205,7 +199,7 @@ class BoardView(Widget):
                         (p, (0.95, 0.95, 0.85), not flip, -0.24),
                         (25 - p, (1.0, 0.45, 0.45), flip, 0.24)):
                     a = 1.0 if mine else 0.42
-                    t = _tex(str(num), sp(8), tint + (a,))
+                    t = _tex(str(num), sp(10), tint + (a,))
                     Color(1, 1, 1, 1)
                     Rectangle(texture=t, size=t.size,
                               pos=(cx + dx * cw - t.width / 2,
@@ -225,7 +219,7 @@ class BoardView(Widget):
             for cxx, lab in ((6.5, "BAR"), (13.5, "OFF")):
                 if lab == "BAR" and cube_mid:
                     continue            # the cube sits in the middle
-                t = _tex(lab, sp(8), (0.9, 0.8, 0.6, 1))
+                t = _tex(lab, sp(10), (0.9, 0.8, 0.6, 1))
                 Color(1, 1, 1, 1)
                 Rectangle(texture=t, size=t.size,
                           pos=(x0 + cxx * cw - t.width / 2,
@@ -367,7 +361,7 @@ class BGApp(App):
 
         root = BoxLayout(orientation="vertical", padding=dp(6),
                          spacing=dp(4))
-        self.board = BoardView(self, size_hint_y=0.42)
+        self.board = BoardView(self, size_hint_y=1)
         root.add_widget(self.board)
 
         self.sel = None          # checker picked up in Move mode
@@ -375,8 +369,10 @@ class BGApp(App):
         self.turn = None         # bg.Turn: the manual turn being played
         self.rating_token = None  # identifies the rating currently in flight
         self.note = ""           # last "why nothing happened" message
-        self.status = Label(text="", size_hint_y=None, height=dp(50),
-                            font_size=sp(11), halign="center",
+        self.message = ""        # last status message (shown under the board)
+        self.page = None         # full-screen page currently open, if any
+        self.status = Label(text="", size_hint_y=None, height=dp(70),
+                            font_size=sp(13), halign="center",
                             valign="middle", markup=True)
         self.status.bind(size=lambda w, s: setattr(w, "text_size", s))
         root.add_widget(self.status)
@@ -398,17 +394,8 @@ class BGApp(App):
             row.add_widget(b)
         root.add_widget(row)
 
-        row = BoxLayout(size_hint_y=None, height=dp(42), spacing=dp(4))
-        for txt, fn in (("Opening", self.ask_opening), ("Clear", self.ask_clear),
-                        ("Switch turn", self.do_switch),
-                        ("Reset view", self.do_reset_view)):
-            b = Button(text=txt)
-            b.bind(on_release=lambda _b, f=fn: f())
-            row.add_widget(b)
         self.eval_btn = Button(text=self.eval_label())
         self.eval_btn.bind(on_release=lambda *_: self.do_toggle_eval())
-        row.add_widget(self.eval_btn)
-        root.add_widget(row)
 
         row = BoxLayout(size_hint_y=None, height=dp(42), spacing=dp(4))
         self.b_double = Button(text="Double", bold=True,
@@ -419,9 +406,11 @@ class BGApp(App):
                              background_color=(0.7, 0.25, 0.25, 1))
         self.b_help = Button(text="Help", bold=True,
                              background_color=(0.3, 0.45, 0.8, 1))
+        self.b_menu = Button(text="Menu", bold=True,
+                             background_color=(0.3, 0.45, 0.8, 1))
         for b, fn in ((self.b_double, self.do_double),
                       (self.b_take, self.do_take), (self.b_pass, self.do_pass),
-                      (self.b_help, self.show_help)):
+                      (self.b_menu, self.open_menu)):
             b.bind(on_release=lambda _b, f=fn: f())
             row.add_widget(b)
         root.add_widget(row)
@@ -429,9 +418,9 @@ class BGApp(App):
         # dice
         self.dice = {}
         for name in ("d1", "d2"):
-            row = BoxLayout(size_hint_y=None, height=dp(40), spacing=dp(4))
+            row = BoxLayout(size_hint_y=None, height=dp(36), spacing=dp(4))
             row.add_widget(Label(text="Die " + name[1], size_hint_x=0.9,
-                                 font_size=sp(12)))
+                                 font_size=sp(13)))
             for v in range(1, 7):
                 tb = ToggleButton(text=str(v), group=name)
                 tb.value = v
@@ -439,25 +428,28 @@ class BGApp(App):
             self.dice[name] = row
             root.add_widget(row)
 
-        arow = BoxLayout(size_hint_y=None, height=dp(48), spacing=dp(4))
-        self.go = Button(text="ANALYZE", bold=True,
+        arow = BoxLayout(size_hint_y=None, height=dp(48), spacing=dp(3))
+        self.go = Button(text="ANALYZE", bold=True, font_size=sp(13),
+                         size_hint_x=1.25,
                          background_color=(0.1, 0.55, 0.35, 1))
         self.go.bind(on_release=lambda *_: self.do_analyze())
-        roll = Button(text="Roll dice", size_hint_x=0.36, bold=True,
-                      background_color=(0.25, 0.4, 0.75, 1))
+        roll = Button(text="Roll dice", bold=True, font_size=sp(13),
+                      size_hint_x=1.1, background_color=(0.25, 0.4, 0.75, 1))
         roll.bind(on_release=lambda *_: self.do_roll())
-        undo = Button(text="Undo move", size_hint_x=0.32)
+        self.b_res = Button(text="Moves", font_size=sp(13))
+        self.b_res.bind(on_release=lambda *_: self.do_results_button())
+        undo = Button(text="Undo", font_size=sp(13))
         undo.bind(on_release=lambda *_: self.do_undo())
-        arow.add_widget(self.go)
-        arow.add_widget(roll)
-        arow.add_widget(undo)
+        sw = Button(text="Switch\nturn", font_size=sp(13), bold=True,
+                    background_color=(0.55, 0.35, 0.15, 1))
+        sw.bind(on_release=lambda *_: self.do_switch())
+        for b in (self.go, roll, self.b_res, undo, sw):
+            arow.add_widget(b)
         root.add_widget(arow)
 
         self.results = GridLayout(cols=1, size_hint_y=None, spacing=dp(3))
         self.results.bind(minimum_height=self.results.setter("height"))
-        sv = ScrollView(size_hint_y=0.34)
-        sv.add_widget(self.results)
-        root.add_widget(sv)
+        self.res_view = None      # the "Moves" page is built on first use
         self.say("Set up the board, choose both dice, press ANALYZE.")
         self.refresh()
         for b in (self.t_light, self.t_red, self.t_add, self.t_rem,
@@ -467,38 +459,119 @@ class BGApp(App):
             for tb in row.children:
                 if isinstance(tb, ToggleButton):
                     tb.bind(state=self.on_dice_change)
-        self.root_view, self.help_view = root, None
+        self.root_view, self.help_view, self.menu_view = root, None, None
         return root
 
-    # ---- help page --------------------------------------------------------
+    # ---- full-screen pages (Menu, Moves, Help) ---------------------------
+    def open_page(self, view):
+        if self.page is None:                    # remember the board screen
+            self._main_widgets = list(reversed(self.root_view.children))
+        self.root_view.clear_widgets()
+        self.root_view.add_widget(view)
+        self.page = view
+
+    def close_page(self):
+        if self.page is None:
+            return
+        self.root_view.clear_widgets()
+        for w in self._main_widgets:             # original order, same layout
+            self.root_view.add_widget(w)
+        self.page = None
+        self.refresh()
+
+    @staticmethod
+    def _back_button(text, fn, colour=(0.2, 0.6, 0.3, 1)):
+        b = Button(text=text, size_hint_y=None, height=dp(56), bold=True,
+                   font_size=sp(15), background_color=colour)
+        b.bind(on_release=lambda *_: fn())
+        return b
+
+    def open_menu(self):
+        if self.menu_view is None:
+            box = BoxLayout(orientation="vertical", padding=dp(10),
+                            spacing=dp(8))
+            self.menu_msg = Label(text="", size_hint_y=None, height=dp(48),
+                                  font_size=sp(14), halign="center",
+                                  valign="middle", color=(1, 0.8, 0.4, 1))
+            self.menu_msg.bind(size=lambda w, s: setattr(w, "text_size", s))
+            box.add_widget(Label(text="[b]Menu[/b]", markup=True,
+                                 size_hint_y=None, height=dp(40),
+                                 font_size=sp(20)))
+            for text, fn in (("Opening position (tap twice)",
+                              self.menu_opening),
+                             ("Clear board (tap twice)", self.menu_clear),
+                             ("Help: how to use the app", self.show_help)):
+                b = Button(text=text, font_size=sp(15))
+                b.bind(on_release=lambda _b, f=fn: f())
+                box.add_widget(b)
+            self.eval_btn.font_size = sp(15)
+            box.add_widget(self.eval_btn)
+            box.add_widget(self.menu_msg)
+            box.add_widget(self._back_button("Back to the board",
+                                             self.close_page))
+            self.menu_view = box
+        self.menu_msg.text = ""
+        self.open_page(self.menu_view)
+
+    def menu_opening(self):
+        if self._confirmed("Opening", "set up the opening position"):
+            self.do_opening()
+            self.close_page()
+        else:
+            self.menu_msg.text = self.note
+
+    def menu_clear(self):
+        if self._confirmed("Clear", "clear the board"):
+            self.do_clear()
+            self.close_page()
+        else:
+            self.menu_msg.text = self.note
+
     def show_help(self):
         if self.help_view is None:
             box = BoxLayout(orientation="vertical", padding=dp(8),
                             spacing=dp(6))
             sv = ScrollView(do_scroll_x=False)
             lab = Label(text=HELP_TEXT, markup=True, size_hint_y=None,
-                        halign="left", valign="top", font_size=sp(14),
+                        halign="left", valign="top", font_size=sp(15),
                         text_size=(max(Window.width - dp(40), 200), None))
             lab.bind(texture_size=lambda w, v: setattr(w, "height", v[1] + dp(20)))
             Window.bind(width=lambda w, v: setattr(
                 lab, "text_size", (max(v - dp(40), 200), None)))
             sv.add_widget(lab)
             box.add_widget(sv)
-            close = Button(text="Close help and return to the board",
-                           size_hint_y=None, height=dp(52), bold=True,
-                           background_color=(0.2, 0.6, 0.3, 1))
-            close.bind(on_release=lambda *_: self.close_help())
-            box.add_widget(close)
+            box.add_widget(self._back_button(
+                "Close help and return to the board", self.close_page))
             self.help_view = box
-        self._main_widgets = list(reversed(self.root_view.children))
-        self.root_view.clear_widgets()
-        self.root_view.add_widget(self.help_view)
+        self.open_page(self.help_view)
 
-    def close_help(self):
-        self.root_view.clear_widgets()
-        for w in self._main_widgets:          # original order, same layout
-            self.root_view.add_widget(w)
-        self.refresh()
+    close_help = close_page
+
+    def open_results(self):
+        """The Moves page: the engine's candidate plays, full screen."""
+        if self.res_view is None:
+            box = BoxLayout(orientation="vertical", padding=dp(6),
+                            spacing=dp(6))
+            box.add_widget(self._back_button("Back to the board",
+                                             self.close_page))
+            sv = ScrollView(do_scroll_x=False)
+            sv.add_widget(self.results)
+            box.add_widget(sv)
+            self.res_view = box
+        self.open_page(self.res_view)
+
+    def do_results_button(self):
+        if self.previewing:                      # button reads "Reset view"
+            self.do_reset_view()
+        elif self.cands:
+            self.open_results()
+        else:
+            self.note = "No moves to show yet: press ANALYZE first."
+            self.refresh()
+
+    def preview_and_close(self, cand):
+        self.preview(cand)
+        self.close_page()
 
     # ---- helpers --------------------------------------------------------
     def game_over(self, pos=None):
@@ -529,8 +602,8 @@ class BGApp(App):
         how = ("after the double was passed" if g[2] == "pass" else
                "a %s%s" % (g[2], " x cube %d" % self.cube_val
                            if self.cube_val > 1 else ""))
-        return "GAME OVER: %s wins %d point%s (%s). Press Opening to start " \
-               "a new game." % (g[0], g[1], "" if g[1] == 1 else "s", how)
+        return "GAME OVER: %s wins %d point%s (%s). Menu > Opening to " \
+               "start a new game." % (g[0], g[1], "" if g[1] == 1 else "s", how)
 
     # ---- doubling cube ---------------------------------------------------
     @staticmethod
@@ -643,7 +716,7 @@ class BGApp(App):
         return "add" if self.t_add.state == "down" else "remove"
 
     def on_tool_change(self, *_):
-        self.sel, self.targets, self.note = None, [], ""
+        self.sel, self.targets, self.note, self.message = None, [], "", ""
         self.refresh()
 
     def on_dice_change(self, *_):
@@ -672,7 +745,7 @@ class BGApp(App):
                          "then press Switch turn before rolling again."
                          if not t.finished() else
                          "Turn complete: press Switch turn before the next "
-                         "roll (or Undo move to change this one).")
+                         "roll (or Undo to change this one).")
             self.refresh()
             return
         d1, d2 = random.randint(1, 6), random.randint(1, 6)
@@ -709,7 +782,7 @@ class BGApp(App):
                 return "Move plays legal moves only: pick both dice first."
             if self.turn is not None and self.turn.used and \
                     self.turn.finished():
-                return ("Turn complete. Undo move, or press Switch turn to hand "
+                return ("Turn complete. Undo, or press Switch turn to hand "
                         "over to %s." % self.opp_name())
             if self.sel is not None:
                 return ("Tap a green spot to move there (tap the checker "
@@ -727,11 +800,14 @@ class BGApp(App):
         return None
 
     def say(self, text):
+        self.message = text
         self.results.clear_widgets()
         lab = Label(text=text, size_hint_y=None, height=dp(60),
                     font_size=sp(13), halign="center", valign="middle")
         lab.bind(size=lambda w, s: setattr(w, "text_size", s))
         self.results.add_widget(lab)
+        if getattr(self, "b_res", None) is not None:
+            self.refresh()
 
     def refresh(self):
         pos = self.pos_view
@@ -750,13 +826,16 @@ class BGApp(App):
                     "hand over to %s, or Reset view to cancel." % on)
         elif self.note:
             hint = "[color=ffcc66]%s[/color]" % self.note
+        elif self.message:
+            hint = self.message
         else:
             hint = self.tool_hint()
         self.status.text = (
-            "[b]%s[/b]   Pips  %s %d  %s %d   |   %s hits a %s "
-            "blot on %d/36 (%.1f%%)   |   %s%s%s\n%s"
+            "[b]%s[/b]   Pips %s %d / %s %d   Shots %d/36   %s%s%s\n%s"
             % ("Game over" if over else "%s to move" % mn, mn, me, on, opp,
-               on, mn, nh, nh / 0.36, self.cube_text(), tag, warn, hint))
+               nh, self.cube_text().replace("Cube: ", "Cube "), tag, warn,
+               hint))
+        self.b_res.text = "Reset\nview" if self.previewing else "Moves"
         for b, ok in ((self.b_double, self.can_double()),
                       (self.b_take, self.cube_offer is not None),
                       (self.b_pass, self.cube_offer is not None)):
@@ -775,6 +854,7 @@ class BGApp(App):
             return
         pos = self._begin_edit()
         self.note = ""
+        self.message = ""
         if self.flip:           # board is drawn in fixed colours
             if idx is not None:
                 idx = 23 - idx
@@ -849,7 +929,7 @@ class BGApp(App):
             self.note = "No legal move with %d-%d: you must pass." % (d1, d2)
             return
         if t.finished():
-            self.note = ("Turn complete: %s. Undo move to change it, or "
+            self.note = ("Turn complete: %s. Undo to change it, or "
                          "press Switch turn for %s." % (t.notation() or "-",
                                                         self.opp_name()))
             return
@@ -873,7 +953,7 @@ class BGApp(App):
                 self.pos_base = t.pos
                 self.sel, self.targets = None, []
                 if t.finished():
-                    self.note = ("Turn complete: %s.%s Undo move to change "
+                    self.note = ("Turn complete: %s.%s Undo to change "
                                  "it, or press Switch turn for %s."
                                  % (t.notation(),
                                     " %s's checker is on the bar."
@@ -1070,7 +1150,7 @@ class BGApp(App):
             return
         if self.turn is not None and self.turn.used:
             self.say("The analysis is for the position BEFORE you move. "
-                     "Press Undo move until the board is back at the start.")
+                     "Press Undo until the board is back at the start.")
             return
         pos = self._begin_edit().copy()
         if self.game_over(pos):
@@ -1180,16 +1260,16 @@ class BGApp(App):
                     "Your row is orange; tap any line to preview it."
                     % (headline, colour, detail, best.notation or "(no move)",
                        bg.score_text(best), self.me_name()))
-            hh = dp(86)
+            hh = dp(100)
         else:
             text = ("[b]Best for %s: %s[/b]   (%s)\n"
                     "Tap a line to preview the resulting position."
                     % (self.me_name(), best.notation or "(no move)",
                        bg.score_text(best)))
-            hh = dp(52)
+            hh = dp(64)
         head = Label(
             text=text,
-            markup=True, size_hint_y=None, height=hh, font_size=sp(13),
+            markup=True, size_hint_y=None, height=hh, font_size=sp(15),
             halign="center", valign="middle")
         head.bind(size=lambda w, s: setattr(w, "text_size", s))
         self.results.add_widget(head)
@@ -1202,21 +1282,29 @@ class BGApp(App):
                      "   |   %s[/size]"
                      % (i, c.notation or "(no move)",
                         "   [b]<- YOUR PLAY[/b]" if mine else "",
-                        int(sp(10)),
+                        int(sp(12)),
                         bg.score_text(c), gap, shot, c.blots,
                         "" if c.blots == 1 else "s",
                         ("   |   " + bg.dance_text(c)) if c.dance is not None
                         else "",
                         "2-ply" if c.ply == 2 else "1-ply"),
-                markup=True, size_hint_y=None, height=dp(56),
-                halign="left", valign="middle", font_size=sp(14),
+                markup=True, size_hint_y=None, height=dp(66),
+                halign="left", valign="middle", font_size=sp(17),
                 background_color=(0.62, 0.38, 0.1, 1) if mine
                 else (0.2, 0.34, 0.5, 1) if i == 1
                 else (0.18, 0.2, 0.24, 1))
             btn.bind(size=lambda w, s: setattr(w, "text_size",
                                                (s[0] - dp(12), s[1])))
-            btn.bind(on_release=lambda _b, cc=c: self.preview(cc))
+            btn.bind(on_release=lambda _b, cc=c: self.preview_and_close(cc))
             self.results.add_widget(btn)
+        if rating is not None:        # verdict goes to the board screen
+            self.message = "[b]%s[/b]  %s  (open Moves for the full list)" % (
+                headline, detail)
+            self.refresh()
+        else:
+            self.message = ""
+            self.refresh()
+            self.open_results()
 
     def preview(self, cand):
         self.preview_cand = cand
