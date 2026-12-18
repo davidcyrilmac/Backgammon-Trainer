@@ -1965,8 +1965,8 @@ def run_app():
 
     [b][size=16sp]8. The doubling cube[/size][/b]
     [b]Centred.[/b] The cube starts in the middle of the bar column showing 64 (value 1, either side may double). After a take it moves to the taker's end: Light's end at the bottom, Red's end at the top.
-    [b]Double.[/b] The side on roll may press Double only BEFORE rolling (clear the dice or press Switch turn first) and only if the cube is centred or that side owns it. The cube shows the new value in orange in the middle.
-    [b]Take or Pass.[/b] While a double is pending, nothing else works until the other side presses [b]Take[/b] (play on for the doubled stake and own the cube) or [b]Pass[/b] (give up the game and lose the current cube value). After a take, the doubler rolls.
+    [b]Double.[/b] The side on roll may press Double only BEFORE moving, and only if the cube is centred or that side owns it. If dice are already showing, Double clears them for you (a double comes before the roll) and you roll again after the take. The cube shows the new value in orange in the middle and the status line says it is offered.
+    [b]Take or Pass.[/b] While a double is pending, nothing else works until the other side presses [b]Take[/b] (play on for the doubled stake and own the cube) or [b]Pass[/b] (give up the game and lose the current cube value). After a take, the doubler rolls. [b]Undo[/b] steps back over a Double, Take or Pass (until you roll or press Switch turn), so a mistaken tap never ends the game.
     [b]Redouble.[/b] Only the owner may redouble. The cube stops at 64.
     [b]Scoring.[/b] Game points are 1 (single), 2 (gammon: loser has borne off none) or 3 (backgammon: loser also has a checker on the bar or in the winner's home board), multiplied by the cube. This is money-style play: there is no Crawford rule and no Jacoby rule.
     The app does not advise on cube decisions; the engine is cubeless.
@@ -1995,7 +1995,7 @@ def run_app():
     [b][size=16sp]13. Troubleshooting[/size][/b]
     [b]Nothing happens when I tap a checker.[/b] Check the status line: you may be in Add or Remove mode, the dice may not be chosen, it may be the other side's turn (press Switch turn), a double may be pending, or the game may be over.
     [b]"Pick both dice first".[/b] Move mode needs the roll before it can know what is legal.
-    [b]I cannot double.[/b] Clear the dice first, finish or undo any move, and remember only the cube's owner may redouble.
+    [b]I cannot double.[/b] Double is greyed out once a checker has moved (Undo the move first), while an analysis is running, while a double is pending, and when the other side owns the cube (only the owner may redouble: press Switch turn to hand over). Read the yellow line in the status area for the exact reason.
     [b]ANALYZE ignores something.[/b] Make sure the board shows the real position and the right side is on roll; bar checkers are always taken into account.
     [b]No neural network.[/b] If net.json is missing the app uses the heuristic evaluator.
 
@@ -2208,6 +2208,7 @@ def run_app():
             self.cube_val, self.cube_owner = 1, None   # owner: None / "L" / "R"
             self.cube_offer = None      # side ("L"/"R") that has just doubled
             self.cube_result = None     # set when a double is passed
+            self.cube_hist = []         # cube states Undo can step back to
             self.preview_cand = None  # analysis line currently shown on the board
             self.busy = False
             self.cands = []
@@ -2474,6 +2475,9 @@ def run_app():
             return "R" if self.flip else "L"
 
         def cube_text(self):
+            if self.cube_offer is not None:
+                return "Cube: %d OFFERED by %s" % (self.cube_val * 2,
+                                                   self._name_of(self.cube_offer))
             if self.cube_owner is None:
                 return "Cube: centred (1)"
             return "Cube: %d (%s)" % (self.cube_val, self._name_of(self.cube_owner))
@@ -2481,6 +2485,36 @@ def run_app():
         def cube_reset(self):
             self.cube_val, self.cube_owner = 1, None
             self.cube_offer, self.cube_result = None, None
+            self.cube_hist = []
+
+        # Doubling is normally done BEFORE the roll. If dice are already on the
+        # screen (and no checker has moved) Double clears them for you and the
+        # double goes ahead; set this to False to refuse instead.
+        AUTO_CLEAR_DICE_ON_DOUBLE = True
+
+        def _cube_push(self):
+            """Remember the cube state so Undo can step back over Double, Take
+            or Pass (an accidental tap must not end the game)."""
+            self.cube_hist.append((self.cube_val, self.cube_owner,
+                                   self.cube_offer, self.cube_result))
+
+        def _cube_undo(self):
+            if not self.cube_hist:
+                return False
+            (self.cube_val, self.cube_owner,
+             self.cube_offer, self.cube_result) = self.cube_hist.pop()
+            self.previewing, self.pos_view = False, self.pos_base
+            self.sel, self.targets = None, []
+            self.note = ("Undid the last cube action." if self.cube_offer is None
+                         else "Back to the pending double: press Take or Pass, "
+                              "or Undo again to withdraw it.")
+            return True
+
+        def _clear_dice(self):
+            for row in self.dice.values():
+                for tb in row.children:
+                    if isinstance(tb, ToggleButton) and tb.state != "normal":
+                        tb.state = "normal"
 
         def _offer_pending(self):
             if self.cube_offer is None:
@@ -2503,8 +2537,8 @@ def run_app():
 
         def do_double(self):
             if self.busy:
-                return
-            if self.game_over():
+                self.note = "Wait for the analysis to finish before doubling."
+            elif self.game_over():
                 self.note = self.result_text()
             elif self.cube_offer is not None:
                 self._offer_pending()
@@ -2517,19 +2551,26 @@ def run_app():
             elif self.turn is not None and self.turn.used:
                 self.note = ("You can only double before moving. Undo the move "
                              "first.")
-            elif self.die("d1") is not None or self.die("d2") is not None:
+            elif (self.die("d1") is not None or self.die("d2") is not None) \
+                    and not self.AUTO_CLEAR_DICE_ON_DOUBLE:
                 self.note = ("Double BEFORE rolling: clear both dice (tap each "
                              "selected die) or press Switch turn first.")
             else:
+                cleared = self.die("d1") is not None or self.die("d2") is not None
+                if cleared:
+                    self._clear_dice()      # fires on_dice_change: resets turn
                 self._begin_edit()
+                self._cube_push()
                 self.cube_offer = self.side_code()
                 self.sel, self.targets, self.turn = None, [], None
                 who, other = (self._name_of(self.cube_offer),
                               self._name_of("R" if self.cube_offer == "L" else "L"))
                 self.say("%s doubles to %d. %s: Take (play on for %d, you own the "
-                         "cube) or Pass (lose %d)?" % (who, self.cube_val * 2,
-                                                       other, self.cube_val * 2,
-                                                       self.cube_val))
+                         "cube) or Pass (lose %d)?%s"
+                         % (who, self.cube_val * 2, other, self.cube_val * 2,
+                            self.cube_val,
+                            "\nDice cleared: a double comes before the roll."
+                            if cleared else ""))
                 self.note = ""
             self.refresh()
 
@@ -2538,6 +2579,7 @@ def run_app():
                 self.note = "Nobody has doubled."
                 self.refresh()
                 return
+            self._cube_push()
             doubler = self.cube_offer
             taker = "R" if doubler == "L" else "L"
             self.cube_val *= 2
@@ -2552,6 +2594,7 @@ def run_app():
                 self.note = "Nobody has doubled."
                 self.refresh()
                 return
+            self._cube_push()
             doubler = self.cube_offer
             self.cube_result = (self._name_of(doubler), self.cube_val, "pass")
             self.cube_offer = None
@@ -2582,6 +2625,7 @@ def run_app():
         def on_dice_change(self, *_):
             """A new roll: any manual turn in progress is over."""
             self.cancel_rating()
+            self.cube_hist = []                 # cube Undo only spans the cube
             self.turn, self.sel, self.targets, self.note = None, None, [], ""
             self.refresh()
 
@@ -2715,6 +2759,9 @@ def run_app():
             pos = self._begin_edit()
             self.note = ""
             self.message = ""
+            if self.mode() != "move" and self._offer_pending():
+                self.refresh()      # no board editing while a double is pending
+                return
             if self.flip:           # board is drawn in fixed colours
                 if idx is not None:
                     idx = 23 - idx
@@ -2871,6 +2918,9 @@ def run_app():
             cancelled = self.cancel_rating()
             if self.busy:                       # a full analysis is running
                 return
+            if self._cube_undo():               # Double / Take / Pass just done
+                self.refresh()
+                return
             self.previewing = False
             if self.turn is None or not self.turn.history:
                 self.note = "Nothing to undo."
@@ -2955,6 +3005,7 @@ def run_app():
             if self._offer_pending():
                 self.refresh()
                 return
+            self.cube_hist = []
             t = self.turn
             if t is not None and t.used and not t.finished() \
                     and not self.game_over():
